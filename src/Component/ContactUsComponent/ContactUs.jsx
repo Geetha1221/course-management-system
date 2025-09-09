@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import "./contactus.css";
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+
+const ContactUs = () => {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        phoneNumber: "",
+        message: "",
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Form Data:", formData);
+        axios.post(`http://localhost:3000/enquiry`, formData)
+            .then((res) => {
+                console.log(res.data);
+                toast.success("Our Team will reach as soon as possible")
+
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+        setFormData({ name: "", email: "", message: "", phoneNumber: "" });
+    };
+
+    return (
+        <div className="contact-container">
+            <ToastContainer />
+            <div>
+                <h2>Contact US</h2>
+                <p> <i className="fas fa-map-marker-alt"></i> RR Nagar ,Bangalore</p>
+                <p> <i className="fas fa-phone-alt"></i> Phone: +91 9876543211</p>
+                <p> <i className="fas fa-envelope"></i>     Email: contact.team@gmail.com</p>
+
+            </div>
+            <div className="contact-form">
+                <h2>Send Us a Message</h2>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your Name"
+                        required
+                    />
+                    <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Your Email"
+                        required
+                    />
+                    <input
+                        type="number"
+                        name="phoneNumber"
+                        value={formData.phoneNumber}
+                        onChange={handleChange}
+                        placeholder="Your Phone Number"
+                        required
+                    />
+                    <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Your Message"
+                        rows={5}
+                        cols={45}
+                        required
+                    ></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default ContactUs;
